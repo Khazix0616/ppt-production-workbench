@@ -1,22 +1,18 @@
-# PPT workbench · adapter preview
+# PowerPoint adapter for the S12 and S13 maintenance preview
 
-[Visual gallery / 应用示例](https://github.com/Khazix0616/visual-reverse-engineering/tree/07698847df9a2ca7d5bff9ab2f060a6d6de2568a/examples) · [Asset notices](https://github.com/Khazix0616/visual-reverse-engineering/blob/07698847df9a2ca7d5bff9ab2f060a6d6de2568a/NOTICE.md)
+This adapter requires the paired core commit 89430304e2090c22fe02c949786a25dc4e7f08d4. Keep these two checkouts next to one another. Use Git and Python 3.12 or newer from a new working directory.
 
-Limited prerelease. This repository tests one connection to an exact VisualCore commit. It excludes private inputs, full production workflows, the five production protocols and parity certification.
-
-本预览只验证受限适配链。使用固定版本的核心资源，保留署名及许可。历史项目及完整工作台不在本版范围内。
-
-## Setup
-
-Run from this checkout with Git and Python 3.12. Use a new sibling folder for the core. The adapter checks the commit and hashes of consumed code and assets.
-
-    git clone --depth 1 --branch v0.1.0-preview.1 https://github.com/Khazix0616/visual-reverse-engineering.git ../core
+    git clone --branch v0.2.0-preview.2 --depth 1 https://github.com/Khazix0616/visual-reverse-engineering.git core
+    git clone --branch v0.2.0-preview.2 --depth 1 https://github.com/Khazix0616/ppt-production-workbench.git PowerPoint
+    cd PowerPoint
     git -C ../core rev-parse HEAD
-
-Expected commit 07698847df9a2ca7d5bff9ab2f060a6d6de2568a.
-
+    python ../core/preview_cli.py doctor
     python ../core/preview_cli.py fetch fabric --target ../core/assets
     python ../core/preview_cli.py fetch light-stills --target ../core/assets
+
+Use [the visual catalog](https://github.com/Khazix0616/visual-reverse-engineering/tree/89430304e2090c22fe02c949786a25dc4e7f08d4/examples) to select a registered ID. The adapter rejects a mismatched core. To restore offline, add --offline followed by a folder containing the original named ZIP files to each fetch command.
+
+本次只更新既有预览范围。安装前请核对核心提交和资产摘要。实际播放仍有掉帧风险。完整协议、历史项目及第三方素材未随附。
 
 ## Run the test
 
